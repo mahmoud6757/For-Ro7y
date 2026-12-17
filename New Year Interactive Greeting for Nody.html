@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كل سنة وأنتي طيبة يا عسولتي 💗</title>
+
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Cairo font for crisp RTL Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base reset and typography */
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #361535 0%, #170919 55%, #0b030c 100%);
+      color: #fff5f8;
+    }
+
+    /* Ambient floating hearts and sparkles */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -40px;
+      user-select: none;
+      animation: riseUp linear infinite;
+    }
+
+    @keyframes riseUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(12px) rotate(8deg) scale(1);
+      }
+      85% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-10px) rotate(-8deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism card container */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 182, 193, 0.24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(255, 77, 141, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Screen visibility and smooth transition */
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Pulsing heart button on Screen 1 */
+    .heart-cta {
+      animation: heartPulse 1.9s infinite;
+    }
+
+    @keyframes heartPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 141, 0.55), 0 12px 28px rgba(255, 77, 141, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 20px rgba(255, 77, 141, 0), 0 12px 28px rgba(255, 77, 141, 0.4);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 141, 0), 0 12px 28px rgba(255, 77, 141, 0.4);
+      }
+    }
+
+    /* Custom progress slider styling */
+    input[type="range"].audio-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].audio-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5d98, #ffa3c4);
+      box-shadow: 0 0 10px rgba(255, 93, 152, 0.7);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].audio-scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].audio-scrubber::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff5d98, #ffa3c4);
+      box-shadow: 0 0 10px rgba(255, 93, 152, 0.7);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- Floating background hearts and sparkles -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Main centered glass container -->
+  <main class="glass-card relative z-10 w-full max-w-md rounded-3xl px-5 py-8 sm:px-8 sm:py-10 text-center">
+
+    <!-- SCREEN 1: New Year Greeting -->
+    <section id="screen-1" class="screen active">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-500/15 text-pink-200 border border-pink-300/25 mb-5">
+        <span>✨</span>
+        <span>سنة جديدة سعيدة</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-relaxed mb-3">
+        كل سنه و انتي طيبه يعسولتي
+      </h1>
+
+      <p class="text-sm sm:text-base text-pink-100/80 leading-relaxed mb-7">
+        دوسي على القلب عشان تبدأي رحلتنا الصغيرة للسنة الجديدة
+      </p>
+
+      <div class="flex justify-center">
+        <button
+          type="button"
+          id="btnStart"
+          onclick="navigateTo('screen-2')"
+          aria-label="الانتقال إلى السؤال الأول"
+          class="heart-cta w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-500 via-rose-500 to-pink-400 text-4xl sm:text-5xl flex items-center justify-center border-2 border-pink-200/40 cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+        >
+          💗
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Past Year Question -->
+    <section id="screen-2" class="screen">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-500/15 text-pink-200 border border-pink-300/25 mb-5">
+        <span>💭</span>
+        <span>سؤال صغير</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-relaxed mb-3">
+        وجودي معاكي السنه الي فاتت كان حلو؟
+      </h2>
+
+      <p class="text-sm text-pink-100/75 mb-7">
+        اختاري براحتك تماماً
+      </p>
+
+      <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+        <button
+          type="button"
+          onclick="navigateTo('screen-3')"
+          class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-pink-600/30 border border-pink-200/30 cursor-pointer transition-all duration-200 hover:brightness-110 active:scale-95"
+        >
+          اه
+        </button>
+
+        <button
+          type="button"
+          onclick="triggerSorryPath()"
+          class="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 text-pink-100 font-bold text-base sm:text-lg border border-white/15 cursor-pointer transition-all duration-200 active:scale-95"
+        >
+          لا
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Rest of Life Question -->
+    <section id="screen-3" class="screen">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-500/15 text-pink-200 border border-pink-300/25 mb-5">
+        <span>💖</span>
+        <span>السؤال الأهم</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-relaxed mb-3">
+        عاوزاني معاكي بقيت العمر؟
+      </h2>
+
+      <p class="text-sm text-pink-100/75 mb-7">
+        قرارك هو اللي هيحدد الخطوة الجاية
+      </p>
+
+      <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+        <button
+          type="button"
+          onclick="enterVoiceScreen()"
+          class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-pink-600/30 border border-pink-200/30 cursor-pointer transition-all duration-200 hover:brightness-110 active:scale-95"
+        >
+          اه
+        </button>
+
+        <button
+          type="button"
+          onclick="triggerSorryPath()"
+          class="p-3.5 sm:p-4 rounded-2xl bg-white/10 hover:bg-white/15 text-pink-100 font-bold text-base sm:text-lg border border-white/15 cursor-pointer transition-all duration-200 active:scale-95"
+        >
+          لا
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Voice Message Screen -->
+    <section id="screen-4" class="screen">
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-500/15 text-pink-200 border border-pink-300/25 mb-4">
+        <span>🎙️</span>
+        <span>رسالة بصوتي</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-relaxed mb-2">
+        دي رسالة ليكي أنتي وبس 💗
+      </h2>
+
+      <p class="text-xs sm:text-sm text-pink-100/80 leading-relaxed mb-5">
+        لو وصلتي هنا فده معناه إنك أغلى حاجة عندي.. اسمعي الرسالة للآخر
+      </p>
+
+      <!-- Hidden/native audio element pointing to voice.mp3 for GitHub Pages deployment -->
+      <audio id="realAudio" src="voice.mp3" preload="metadata"></audio>
+
+      <!-- Interactive Voice Note Player -->
+      <div class="rounded-2xl bg-black/30 border border-pink-200/20 p-4 sm:p-5 text-right">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <button
+            type="button"
+            id="playPauseBtn"
+            onclick="toggleVoicePlayback()"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-sm shadow-md shadow-pink-600/30 cursor-pointer transition-transform active:scale-95"
+          >
+            <span id="playPauseIcon">▶️</span>
+            <span id="playPauseLabel">تشغيل الفويس</span>
+          </button>
+
+          <div class="text-xs sm:text-sm font-semibold text-pink-200 tabular-nums" dir="ltr">
+            <span id="currentTimeLabel">0:00</span> / <span id="durationLabel">0:24</span>
+          </div>
+        </div>
+
+        <!-- Scrubber bar -->
+        <input
+          type="range"
+          id="scrubber"
+          class="audio-scrubber mb-2.5"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="شريط التقدم الصوتي"
+        />
+
+        <!-- Source status & optional local test picker -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-pink-100/70 pt-1">
+          <span id="audioSourceStatus">جاري التحقق من ملف voice.mp3...</span>
+
+          <label class="cursor-pointer underline decoration-pink-300/60 hover:text-pink-200">
+            اختيار ملف صوتي للتجربة
+            <input type="file" id="localAudioInput" accept="audio/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="restartExperience()"
+        class="mt-5 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-pink-200/80 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition"
+      >
+        إعادة من البداية
+      </button>
+    </section>
+
+    <!-- SCREEN SORRY: Apology & Exit Attempt -->
+    <section id="screen-sorry" class="screen">
+      <div class="text-5xl sm:text-6xl mb-4" aria-hidden="true">💔</div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-relaxed mb-3">
+        اسف لو كنت مصدر ازعاج
+      </h2>
+
+      <p id="closeStatusText" class="text-xs sm:text-sm text-pink-100/80 leading-relaxed mb-6">
+        جاري محاولة إغلاق الصفحة...
+      </p>
+
+      <div id="closeFallbackActions" class="hidden space-y-3">
+        <p class="text-xs text-pink-200/75 bg-white/5 border border-white/10 rounded-2xl p-3">
+          بعض المتصفحات تمنع إغلاق التبويب تلقائياً؛ يمكنك إغلاق النافذة من المتصفح أو العودة للبداية.
+        </p>
+        <button
+          type="button"
+          onclick="restartExperience()"
+          class="w-full p-3 rounded-2xl bg-white/10 hover:bg-white/15 text-pink-100 font-bold text-sm border border-white/15 cursor-pointer transition active:scale-95"
+        >
+          العودة إلى البداية
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Populate floating ambient hearts and sparkles
+    (function initAmbientBackground() {
+      const layer = document.getElementById('ambientLayer');
+      if (!layer) return;
+
+      const glyphs = ['💗', '✨', '🌸', '💕'];
+      const count = 18;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-item';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${(Math.random() * 94 + 3).toFixed(1)}vw`;
+        el.style.fontSize = `${(Math.random() * 10 + 14).toFixed(0)}px`;
+        el.style.animationDuration = `${(Math.random() * 7 + 8).toFixed(1)}s`;
+        el.style.animationDelay = `${(Math.random() * 7).toFixed(1)}s`;
+        layer.appendChild(el);
+      }
+    })();
+
+    // Navigate cleanly between screens
+    function navigateTo(screenId) {
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach((sec) => sec.classList.remove('active'));
+
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+
+    // Handle "لا" branch: show apology and attempt window.close()
+    function triggerSorryPath() {
+      stopAllAudio();
+      navigateTo('screen-sorry');
+
+      const statusText = document.getElementById('closeStatusText');
+      const fallbackBox = document.getElementById('closeFallbackActions');
+
+      if (statusText) {
+        statusText.textContent = 'جاري محاولة إغلاق الصفحة...';
+      }
+      if (fallbackBox) {
+        fallbackBox.classList.add('hidden');
+      }
+
+      setTimeout(() => {
+        try {
+          window.open('', '_self');
+          window.close();
+        } catch (err) {
+          // Ignore browser close restrictions
+        }
+
+        // If still open after attempt, provide clear fallback guidance
+        setTimeout(() => {
+          if (!window.closed) {
+            if (statusText) {
+              statusText.textContent = 'تم عرض رسالة الاعتذار.';
+            }
+            if (fallbackBox) {
+              fallbackBox.classList.remove('hidden');
+            }
+          }
+        }, 450);
+      }, 1500);
+    }
+
+    // Audio player state supporting external voice.mp3, local test file, and Web Audio fallback preview
+    const realAudio = document.getElementById('realAudio');
+    const localAudioInput = document.getElementById('localAudioInput');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    const playPauseLabel = document.getElementById('playPauseLabel');
+    const currentTimeLabel = document.getElementById('currentTimeLabel');
+    const durationLabel = document.getElementById('durationLabel');
+    const scrubber = document.getElementById('scrubber');
+    const audioSourceStatus = document.getElementById('audioSourceStatus');
+
+    let useSynthFallback = false;
+    let synthCtx = null;
+    let synthTimer = null;
+    let synthElapsed = 0;
+    const synthDuration = 24; // seconds for preview melody
+    let isPlaying = false;
+    let isScrubbing = false;
+    let objectUrlCreated = null;
+
+    function formatTime(sec) {
+      const safeSec = Math.max(0, Math.floor(sec || 0));
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function updatePlayButtonUI(playing, ended = false) {
+      isPlaying = playing;
+      if (playing) {
+        playPauseIcon.textContent = '⏸️';
+        playPauseLabel.textContent = 'إيقاف مؤقت';
+      } else if (ended) {
+        playPauseIcon.textContent = '🔁';
+        playPauseLabel.textContent = 'اسمعيها تاني';
+      } else {
+        playPauseIcon.textContent = '▶️';
+        playPauseLabel.textContent = 'تشغيل الفويس';
+      }
+    }
+
+    function getActiveDuration() {
+      if (!useSynthFallback && realAudio && isFinite(realAudio.duration) && realAudio.duration > 0) {
+        return realAudio.duration;
+      }
+      return synthDuration;
+    }
+
+    function getActiveCurrentTime() {
+      if (!useSynthFallback && realAudio) {
+        return realAudio.currentTime || 0;
+      }
+      return synthElapsed;
+    }
+
+    function syncProgressUI() {
+      const dur = getActiveDuration();
+      const cur = getActiveCurrentTime();
+      durationLabel.textContent = formatTime(dur);
+      currentTimeLabel.textContent = formatTime(cur);
+
+      if (!isScrubbing) {
+        scrubber.value = dur > 0 ? ((cur / dur) * 100).toFixed(2) : 0;
+      }
+    }
+
+    // Play a soft note using Web Audio API for fallback preview
+    function playSoftTone(freq, startOffset, durationSec) {
+      try {
+        if (!synthCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          synthCtx = new AudioContextClass();
+        }
+        if (synthCtx.state === 'suspended') {
+          synthCtx.resume();
+        }
+
+        const now = synthCtx.currentTime;
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.12, durationSec));
+
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + durationSec + 0.02);
+      } catch (err) {
+        // Ignore audio synthesis errors on restricted devices
+      }
+    }
+
+    const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+
+    function startSynthPlayback() {
+      clearInterval(synthTimer);
+      updatePlayButtonUI(true, false);
+
+      let noteIndex = Math.floor(synthElapsed / 1.5) % melodyNotes.length;
+      playSoftTone(melodyNotes[noteIndex], synthElapsed, 1.3);
+
+      synthTimer = setInterval(() => {
+        synthElapsed += 0.25;
+        if (synthElapsed >= synthDuration) {
+          synthElapsed = synthDuration;
+          syncProgressUI();
+          clearInterval(synthTimer);
+          updatePlayButtonUI(false, true);
+          return;
+        }
+
+        const newNoteIdx = Math.floor(synthElapsed / 1.5) % melodyNotes.length;
+        if (newNoteIdx !== noteIndex && Math.abs((synthElapsed % 1.5) - 0) < 0.26) {
+          noteIndex = newNoteIdx;
+          playSoftTone(melodyNotes[noteIndex], synthElapsed, 1.3);
+        }
+
+        syncProgressUI();
+      }, 250);
+    }
+
+    function pauseSynthPlayback() {
+      clearInterval(synthTimer);
+      updatePlayButtonUI(false, false);
+    }
+
+    function stopAllAudio() {
+      clearInterval(synthTimer);
+      synthElapsed = 0;
+      if (realAudio) {
+        try {
+          realAudio.pause();
+          realAudio.currentTime = 0;
+        } catch (err) {
+          // Ignore pause error
+        }
+      }
+      updatePlayButtonUI(false, false);
+      syncProgressUI();
+    }
+
+    async function toggleVoicePlayback() {
+      if (!useSynthFallback && realAudio && realAudio.src) {
+        if (!realAudio.paused) {
+          realAudio.pause();
+          updatePlayButtonUI(false, false);
+        } else {
+          try {
+            await realAudio.play();
+            updatePlayButtonUI(true, false);
+          } catch (err) {
+            // Fallback to built-in melodic preview when voice.mp3 is unavailable in preview sandbox
+            useSynthFallback = true;
+            audioSourceStatus.textContent = 'معاينة صوتية تجريبية (سيعمل voice.mp3 تلقائياً عند رفعه)';
+            startSynthPlayback();
+          }
+        }
+      } else {
+        useSynthFallback = true;
+        if (isPlaying) {
+          pauseSynthPlayback();
+        } else {
+          if (synthElapsed >= synthDuration) {
+            synthElapsed = 0;
+          }
+          startSynthPlayback();
+        }
+      }
+    }
+
+    async function enterVoiceScreen() {
+      navigateTo('screen-4');
+      syncProgressUI();
+
+      if (!useSynthFallback && realAudio) {
+        try {
+          await realAudio.play();
+          updatePlayButtonUI(true, false);
+          audioSourceStatus.textContent = 'ملف الصوت: voice.mp3';
+        } catch (err) {
+          useSynthFallback = true;
+          audioSourceStatus.textContent = 'معاينة صوتية جاهزة (أو اختر ملفك الصوتي)';
+          updatePlayButtonUI(false, false);
+        }
+      } else {
+        updatePlayButtonUI(false, false);
+      }
+    }
+
+    // Real audio element events
+    if (realAudio) {
+      realAudio.addEventListener('loadedmetadata', () => {
+        if (isFinite(realAudio.duration) && realAudio.duration > 0) {
+          useSynthFallback = false;
+          audioSourceStatus.textContent = 'ملف الصوت: voice.mp3';
+          syncProgressUI();
+        }
+      });
+
+      realAudio.addEventListener('error', () => {
+        useSynthFallback = true;
+        audioSourceStatus.textContent = 'معاينة صوتية تجريبية (ارفع voice.mp3 مع index.html)';
+        syncProgressUI();
+      });
+
+      realAudio.addEventListener('timeupdate', () => {
+        if (!useSynthFallback) {
+          syncProgressUI();
+        }
+      });
+
+      realAudio.addEventListener('ended', () => {
+        if (!useSynthFallback) {
+          updatePlayButtonUI(false, true);
+          syncProgressUI();
+        }
+      });
+    }
+
+    // Scrubber seek handling for both mouse and touch
+    scrubber.addEventListener('input', () => {
+      isScrubbing = true;
+      const pct = parseFloat(scrubber.value || 0) / 100;
+      const dur = getActiveDuration();
+      const targetTime = pct * dur;
+
+      if (!useSynthFallback && realAudio && isFinite(realAudio.duration) && realAudio.duration > 0) {
+        realAudio.currentTime = targetTime;
+      } else {
+        synthElapsed = targetTime;
+      }
+
+      currentTimeLabel.textContent = formatTime(targetTime);
+    });
+
+    scrubber.addEventListener('change', () => {
+      isScrubbing = false;
+      syncProgressUI();
+    });
+
+    // Allow testing a local audio recording directly in preview
+    if (localAudioInput) {
+      localAudioInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        clearInterval(synthTimer);
+        if (objectUrlCreated) {
+          URL.revokeObjectURL(objectUrlCreated);
+        }
+        objectUrlCreated = URL.createObjectURL(file);
+        useSynthFallback = false;
+        realAudio.src = objectUrlCreated;
+        realAudio.load();
+        audioSourceStatus.textContent = `ملف تجريبي: ${file.name}`;
+
+        realAudio.play().then(() => {
+          updatePlayButtonUI(true, false);
+        }).catch(() => {
+          updatePlayButtonUI(false, false);
+        });
+      });
+    }
+
+    function restartExperience() {
+      stopAllAudio();
+      navigateTo('screen-1');
+    }
+  </script>
+</body>
+</html>
